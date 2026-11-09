@@ -1,10 +1,10 @@
-type HappyLang = "hassaniya" | "ar" | "fr" | "en";
-type PackText = Record<HappyLang, string>;
+type SaraLang = "hassaniya" | "ar" | "fr" | "en";
+type PackText = Record<SaraLang, string>;
 
 declare module "@/lib/copy.mjs" {
-  export const langs: HappyLang[];
+  export const langs: SaraLang[];
   export const copy: Record<
-    HappyLang,
+    SaraLang,
     {
       htmlLang: string;
       dir: "rtl" | "ltr";
@@ -54,7 +54,7 @@ declare module "@/lib/match.mjs" {
   export function normalize(input: string): string;
   export function answerQuestion(
     question: string,
-    lang: HappyLang,
+    lang: SaraLang,
     entries: Array<{
       id: string;
       urgent: boolean;
@@ -74,9 +74,9 @@ declare module "@/lib/match.mjs" {
 }
 
 declare module "@/lib/agent.mjs" {
-  export function happyReply(
+  export function saraReply(
     message: string,
-    lang: HappyLang,
+    lang: SaraLang,
     entries: Array<{
       id: string;
       urgent: boolean;
@@ -111,8 +111,8 @@ declare module "@/lib/about.mjs" {
 }
 
 declare module "@/lib/prompt.mjs" {
-  export function systemPrompt(lang: HappyLang, entries: unknown[], notes?: unknown[]): string;
-  export function voicePrompt(lang: HappyLang, entries: unknown[], notes?: unknown[]): string;
+  export function systemPrompt(lang: SaraLang, entries: unknown[], notes?: unknown[]): string;
+  export function voicePrompt(lang: SaraLang, entries: unknown[], notes?: unknown[]): string;
 }
 
 declare module "@/lib/voices.mjs" {
@@ -129,7 +129,7 @@ declare module "@/lib/fetch-sources.mjs" {
 declare module "@/lib/turn.mjs" {
   export function packTurn(
     message: string,
-    lang: HappyLang,
+    lang: SaraLang,
     entries: unknown[],
   ): {
     text: string;
@@ -142,7 +142,7 @@ declare module "@/lib/turn.mjs" {
 
 declare module "@/lib/legal.mjs" {
   export const legal: Record<
-    HappyLang,
+    SaraLang,
     {
       privacy: { title: string; sections: Array<{ heading: string; body: string }> };
       terms: { title: string; sections: Array<{ heading: string; body: string }> };

@@ -4,7 +4,7 @@ These are drafts for the person the nonprofit authorises. This repository does n
 
 ## Open source
 
-> The software, models, and documentation developed with grant funds for Ishiir will be released under the Apache License 2.0. Pre-existing intellectual property and personal data are excluded.
+> The software, models, and documentation developed with grant funds for SARA will be released under the Apache License 2.0. Pre-existing intellectual property and personal data are excluded.
 
 ## City level
 

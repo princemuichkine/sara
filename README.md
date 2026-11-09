@@ -1,10 +1,10 @@
-# Happy
+# SARA
 
 A draft assistant for the first thousand days of a child's life, in one commune of Nouakchott.
 
-Happy is the assistant. *Ishiir* (إشير) is the Hassaniya word for the child she talks about. Hassaniya and Arabic are separate languages on the page, with French and English beside them. The proposed domain is [happy.mr](docs/domain.md), registered by the Mauritanian nonprofit. The ownership line is in [docs/ownership.md](docs/ownership.md).
+SARA is the assistant. Hassaniya and Arabic are separate languages on the page, with French and English beside them. The domain is [sara.mr](docs/domain.md). The ownership line is in [docs/ownership.md](docs/ownership.md).
 
-Health answers come from a short pack. If the pack has no entry, Happy says so. Happy uses OpenAI only: typed replies are phrased by an OpenAI model, and the microphone opens a live OpenAI Realtime call. The Hassaniya is a draft until a speaker in Nouakchott corrects it, and the pack is unsigned until a midwife reads it.
+Health answers come from a short pack. If the pack has no entry, SARA says so. SARA uses OpenAI only: typed replies are phrased by an OpenAI model, and the microphone opens a live OpenAI Realtime call. The Hassaniya is a draft until a speaker in Nouakchott corrects it, and the pack is unsigned until a midwife reads it.
 
 ## Run
 
@@ -14,14 +14,14 @@ npm test
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Happy is the home page. The chat API is `POST /api/chat`. The voice API is `POST /api/realtime`, which returns a ten-minute OpenAI client secret; the browser then talks to OpenAI over WebRTC. Set `OPENAI_API_KEY` in `.env.local` to turn both on; without it, Happy answers from the pack and voice says it is unavailable. The mother does not pay either way. Privacy is `/privacy`. Terms are `/terms`. Mauritanian services are in [docs/services.md](docs/services.md), and the unsent access requests are in [docs/outreach.md](docs/outreach.md).
+Open [http://localhost:3000](http://localhost:3000). The assistant is at `/ask`. The chat API is `POST /api/chat`. The voice API is `POST /api/realtime`, which returns a ten-minute OpenAI client secret; the browser then talks to OpenAI over WebRTC. Set `OPENAI_API_KEY` in `.env.local` to turn both on; without it, SARA answers from the pack and voice says it is unavailable. The mother does not pay either way. Privacy is `/privacy`. Terms are `/terms`. Mauritanian services are in [docs/services.md](docs/services.md), and the unsent access requests are in [docs/outreach.md](docs/outreach.md).
 
 ## Docs
 
 | File | What it decides |
 | --- | --- |
-| [docs/name.md](docs/name.md) | Happy, and the Hassaniya word Ishiir |
-| [docs/domain.md](docs/domain.md) | How to register `.mr` |
+| [docs/name.md](docs/name.md) | SARA, and sara.mr |
+| [docs/domain.md](docs/domain.md) | sara.mr |
 | [docs/ownership.md](docs/ownership.md) | Why this is not Nomad, and what "same technology" means |
 | [docs/product.md](docs/product.md) | What the screen does and what it refuses |
 | [docs/architecture.md](docs/architecture.md) | Pack first, model later, no shared code |

@@ -5,7 +5,7 @@ import type { Lang } from "@/components/Language";
 
 export type VoiceState = "idle" | "connecting" | "live" | "off" | "denied";
 
-type Heard = (from: "mother" | "happy", text: string) => void;
+type Heard = (from: "mother" | "sara", text: string) => void;
 
 type ServerEvent = {
   type?: string;
@@ -87,7 +87,7 @@ export function useVoice(lang: Lang, voice: string, onHeard: Heard) {
         if (event.type === "conversation.item.input_audio_transcription.completed") {
           heard.current("mother", said);
         } else if (event.type === "response.output_audio_transcript.done") {
-          heard.current("happy", said);
+          heard.current("sara", said);
         }
       };
       connection.onconnectionstatechange = () => {

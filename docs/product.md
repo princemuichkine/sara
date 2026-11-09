@@ -1,6 +1,6 @@
 # Product
 
-Ishiir helps a mother in one commune of Nouakchott through the first thousand days. She asks in Hassaniya, French, or English. The answer comes from a short pack: what to watch for, that the visit happens at the health post, and what the guide will not do.
+SARA helps a mother in one commune of Nouakchott through the first thousand days. She asks in Hassaniya, French, or English. The answer comes from a short pack: what to watch for, that the visit happens at the health post, and what the guide will not do.
 
 The thousand days run from pregnancy to the child's second birthday.
 

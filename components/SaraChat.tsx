@@ -10,7 +10,7 @@ import { DEFAULT_VOICE, VOICES, voiceId } from "@/lib/voices.mjs";
 
 type Turn = {
   id: number;
-  from: "mother" | "happy";
+  from: "mother" | "sara";
   text: string;
   urgent: boolean;
 };
@@ -24,7 +24,7 @@ type Reply = {
 
 let turnId = 0;
 
-export function Happy() {
+export function SaraChat() {
   const { lang } = useLang();
   const text = copy[lang];
   const [draft, setDraft] = useState("");
@@ -34,7 +34,7 @@ export function Happy() {
   const threadRef = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState(DEFAULT_VOICE);
   useEffect(() => {
-    const stored = window.localStorage.getItem("happy-voice");
+    const stored = window.localStorage.getItem("sara-voice");
     if (stored) setChosen(voiceId(stored));
   }, []);
   const voice = useVoice(lang, chosen, (from, said) => {
@@ -43,7 +43,7 @@ export function Happy() {
     if (from === "mother") {
       const grounded = packTurn(said, lang, entries);
       if (grounded.urgent) {
-        added.push({ id: ++turnId, from: "happy", text: grounded.text, urgent: true });
+        added.push({ id: ++turnId, from: "sara", text: grounded.text, urgent: true });
       }
     }
     setTurns((current) => [...current, ...added]);
@@ -78,19 +78,19 @@ export function Happy() {
       if (!response.ok || !reply) {
         setTurns((current) => [
           ...current,
-          { id: ++turnId, from: "happy", text: text.opening, urgent: false },
+          { id: ++turnId, from: "sara", text: text.opening, urgent: false },
         ]);
         return;
       }
       setSubsidized(Boolean(payload.subsidized));
       setTurns((current) => [
         ...current,
-        { id: ++turnId, from: "happy", text: reply, urgent: Boolean(payload.urgent) },
+        { id: ++turnId, from: "sara", text: reply, urgent: Boolean(payload.urgent) },
       ]);
     } catch {
       setTurns((current) => [
         ...current,
-        { id: ++turnId, from: "happy", text: text.opening, urgent: false },
+        { id: ++turnId, from: "sara", text: text.opening, urgent: false },
       ]);
     } finally {
       setWaiting(false);
@@ -100,11 +100,11 @@ export function Happy() {
   const ready = draft.trim().length > 0 && !waiting;
 
   return (
-    <section className="happy-app" aria-label={text.answerLabel}>
+    <section className="sara-app" aria-label={text.answerLabel}>
       <div className="thread-head">
         <span className="thread-pill">
           <span className="thread-mark" aria-hidden />
-          Happy
+          SARA
         </span>
         <div className="voices" role="group" aria-label={text.voiceStart}>
           {VOICES.map((item) => (
@@ -114,7 +114,7 @@ export function Happy() {
               aria-pressed={chosen === item.id}
               onClick={() => {
                 setChosen(item.id);
-                window.localStorage.setItem("happy-voice", item.id);
+                window.localStorage.setItem("sara-voice", item.id);
               }}
             >
               {item.name}

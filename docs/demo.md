@@ -4,8 +4,8 @@ The call requires a video of five minutes or less. The presenter is on camera. T
 
 ## Beat sheet, about four minutes
 
-1. **Face.** The project lead says her name, the commune, and that she works with the nonprofit. She says Ishiir is a draft.
-2. **The word.** She says إشير, a child, and that the guide covers pregnancy to the second birthday.
+1. **Face.** The project lead says her name, the commune, and that she works with the nonprofit. She says SARA is a draft.
+2. **The period.** She says the guide covers pregnancy to the second birthday.
 3. **The screen.** Home, in Hassaniya, strip visible. She switches to English if that is easier for the reviewers, then back.
 4. **One question.** She types, or asks someone off the invented script to type: `my sister's baby is hot and will not feed`. The answer is "go now", and it says it is not a diagnosis.
 5. **The boundary.** She opens the commune page and says no health post is named yet, because the commune has not confirmed the list. She says the guide does not open Houwiyeti or Khidmaty.

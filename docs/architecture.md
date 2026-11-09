@@ -17,7 +17,7 @@ The scorer is `lib/match.mjs`. The pack is `lib/knowledge.mjs`. Everything that 
 
 `npm run sources` fetches the public allowlist into `content/inbox/`. Only notes marked reviewed are added to either prompt.
 
-There is no database, no account, and no log of questions. The browser holds the language choice in `localStorage` under `ishiir-lang`. Closing the tab does not send anything to a server. The Next.js server only renders the pages.
+There is no database, no account, and no log of questions. The browser holds the language choice in `localStorage` under `sara-lang`. Closing the tab does not send anything to a server. The Next.js server only renders the pages.
 
 ## Why the model only phrases
 

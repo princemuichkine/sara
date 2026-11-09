@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { happyReply } from "../lib/agent.mjs";
+import { saraReply } from "../lib/agent.mjs";
 import { entries } from "../lib/knowledge.mjs";
 import { stages } from "../lib/journey.mjs";
 import { answerQuestion } from "../lib/match.mjs";
@@ -44,7 +44,7 @@ test("Arabic is not the same text as Hassaniya", () => {
   const hassaniya = answerQuestion("حمى الطفل لا يرضع", "hassaniya", entries);
   assert.equal(answer.id, "danger-baby");
   assert.notEqual(answer.body, hassaniya.body);
-  assert.match(answer.body, /هابي/);
+  assert.match(answer.body, /سارا/);
 });
 
 test("an unknown voice falls back to Marin", () => {
@@ -80,10 +80,10 @@ test("without ChatGPT the turn stays on the pack and is free", () => {
   assert.equal(turn.urgent, true);
 });
 
-test("Happy introduces herself before she searches the pack", () => {
-  const reply = happyReply("bonjour", "fr", entries);
+test("SARA introduces herself before she searches the pack", () => {
+  const reply = saraReply("bonjour", "fr", entries);
   assert.equal(reply.id, "greet");
-  assert.match(reply.body, /Happy/);
+  assert.match(reply.body, /SARA/);
 });
 
 test("every entry and stage has Arabic and Hassaniya", () => {

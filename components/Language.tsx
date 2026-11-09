@@ -36,9 +36,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const text = copy[lang];
 
   useEffect(() => {
-    const stored =
-      window.localStorage.getItem("happy-lang") ??
-      window.localStorage.getItem("ishiir-lang");
+    const stored = window.localStorage.getItem("sara-lang");
     if (isLang(stored)) setLangState(stored);
     setReady(true);
   }, []);
@@ -47,7 +45,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (!ready) return;
     document.documentElement.lang = text.htmlLang;
     document.documentElement.dir = text.dir;
-    window.localStorage.setItem("happy-lang", lang);
+    window.localStorage.setItem("sara-lang", lang);
   }, [lang, ready, text.dir, text.htmlLang]);
 
   return (
@@ -59,7 +57,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       </div>
       <header className="wrap top">
         <Link className="mark" href="/">
-          Happy
+          SARA
         </Link>
         <div className="langs" role="group" aria-label={text.langLabel}>
           {langs.map((code) => (

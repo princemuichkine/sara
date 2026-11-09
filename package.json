@@ -1,8 +1,8 @@
 {
-  "name": "ishiir",
+  "name": "sara",
   "version": "0.1.0",
   "private": true,
-  "description": "Happy: an open assistant for the first thousand days of a child's life in one Mauritanian commune.",
+  "description": "SARA: an open assistant for the first thousand days of a child's life in one Mauritanian commune.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

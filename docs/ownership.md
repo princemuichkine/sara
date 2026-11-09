@@ -1,6 +1,6 @@
 # Ownership
 
-Ishiir is not Nomad. It cannot be Nomad. It can use the same kind of technology, in a new codebase, under the nonprofit's name.
+SARA is not Nomad. It cannot be Nomad. It can use the same kind of technology, in a new codebase, under the nonprofit's name.
 
 ## Why it cannot be Nomad
 
@@ -20,14 +20,14 @@ The shape is the same: a person asks in her own language, a system answers, a mo
 
 The pieces are not shared:
 
-| | Nomad | Ishiir |
+| | Nomad | SARA |
 | --- | --- | --- |
 | Owner of the new work | the company | the nonprofit, once it accepts the repo |
 | Code | Nomad's private app | this repository, Apache-2.0 |
 | What the model may say | Nomad's tools and data | only a sentence already in the reviewed pack |
 | Provider | Nomad's current vendors | OpenAI only, on the nonprofit's own account |
 | Accounts and keys | Nomad | none in this repo; the nonprofit's key goes in `.env.local` |
-| Brand on the screen | Nomad | Happy |
+| Brand on the screen | Nomad | SARA |
 
 The model may rephrase the chosen pack entry and may not add a health fact. The rules are in `lib/prompt.mjs`. The nonprofit can keep OpenAI or replace it before the pilot; only `app/api/chat` and `app/api/realtime` call a provider.
 

@@ -15,7 +15,7 @@ const HEARD_AS: Record<Lang, string> = {
 };
 
 function safetyId(ip: string) {
-  const salt = process.env.CRON_SECRET || "happy";
+  const salt = process.env.CRON_SECRET || "sara";
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 32);
 }
 

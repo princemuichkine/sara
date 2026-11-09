@@ -6,7 +6,7 @@ Pre-existing work is excluded. Nomad, the lomi. codebases, and any private data 
 
 ## Sentence for the eligibility screener
 
-> The software, models, and documentation developed with grant funds for Ishiir will be released under the Apache License 2.0. Pre-existing intellectual property and personal data are excluded. The draft repository contains no personal data and no pre-existing proprietary code.
+> The software, models, and documentation developed with grant funds for SARA will be released under the Apache License 2.0. Pre-existing intellectual property and personal data are excluded. The draft repository contains no personal data and no pre-existing proprietary code.
 
 That sentence is a draft for the person the nonprofit authorises to file the screener. It is not filed by this repository.
 

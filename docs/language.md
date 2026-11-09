@@ -6,7 +6,7 @@ Hassaniya in this repo is a draft. The attested pieces used on purpose:
 
 | Piece | Where it comes from |
 | --- | --- |
-| إشير, a child; the plural idea إشاشر | Peace Corps Hassaniya lessons, *Ishiir* / *Ishaashre* |
+| الطفل, a child | Draft wording. A speaker in Nouakchott still has to correct it. |
 | أم, mother | same lessons, *Um* |
 | لباس, in the greeting sense "well" | same lessons, *Lebaas cliihum*, "they are fine" |
 | يوم, day | same lessons, *yuum* |

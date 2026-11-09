@@ -2,7 +2,7 @@
 
 Drafts, 4 November 2026. None of these has been sent. Each one goes out only after the exact recipient, subject, and body are approved.
 
-The association in every letter is SARA. The assistant is Happy. The domain to register is happy.mr. The long legal name is not used. Copies of these letters sit as unsent drafts in babacar@lomi.africa. They go out from an address on happy.mr after the name is registered and the DNS is on Cloudflare.
+The association in every letter is SARA. The domain is sara.mr. The long legal name is not used. Copies of these letters sit as unsent drafts in babacar@lomi.africa. They go out from an address on sara.mr. DNS is on Cloudflare.
 
 Addresses were taken from the service's own public page, or from a government document that prints the address, on 4 November 2026.
 

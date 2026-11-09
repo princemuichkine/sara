@@ -2,7 +2,7 @@
 
 Checked 4 November 2026. Nothing below is connected. No request has been sent.
 
-Happy answers from a pack and, when a key is set, through OpenAI by text or voice. A national service is a different decision: it needs a written yes from the body that runs it, and it has to stay inside one commune. This draft does not log a person into a national account and does not ask for a national identity number.
+SARA answers from a pack and, when a key is set, through OpenAI by text or voice. A national service is a different decision: it needs a written yes from the body that runs it, and it has to stay inside one commune. This draft does not log a person into a national account and does not ask for a national identity number.
 
 ## What exists
 
@@ -27,7 +27,7 @@ These are drafts. They are not sent. The full letters, with the addresses each s
 
 **The Ministry of Health.** Ask for the current vaccination calendar as a file the pack can cite. A file is enough. An API is not required for the pilot.
 
-Until a written yes comes back, the chat keeps saying that Happy is not connected to those services.
+Until a written yes comes back, the chat keeps saying that SARA is not connected to those services.
 
 ## Reading public pages
 

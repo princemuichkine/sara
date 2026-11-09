@@ -4,7 +4,7 @@ This mock-up stores nothing about a person.
 
 - Questions are answered in the browser. They are not written to a server, a log, or an analytics tool.
 - There is no account, no cookie banner vendor, and no tracking script.
-- The only `localStorage` key is `ishiir-lang` (Hassaniya, French, or English).
+- The only `localStorage` key is `sara-lang` (Hassaniya, French, or English).
 - Demo questions in the script and in the tests are invented.
 - Do not type a real name, a phone number, a national identity number, or a real medical story into the box. The pack does not need them, and a later model must not be trained on them.
 

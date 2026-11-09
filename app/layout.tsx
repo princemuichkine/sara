@@ -14,9 +14,9 @@ const arabic = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Happy",
+  title: "SARA",
   description:
-    "Happy is a draft assistant for the first thousand days of a child's life in one commune of Nouakchott.",
+    "SARA is a draft assistant for the first thousand days of a child's life in one commune of Nouakchott.",
 };
 
 export default function RootLayout({
