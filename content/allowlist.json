@@ -1,0 +1,57 @@
+[
+  {
+    "id": "sante-logistique",
+    "url": "https://logistiques.sante.gov.mr/presentation",
+    "why": "Public about page of the Ministry of Health logistics and digital-health portal."
+  },
+  {
+    "id": "gavi-hexavalent",
+    "url": "https://www.gavi.org/vaccineswork/mauritania-now-offers-six-in-one-childhood-vaccine-why-that-matters",
+    "why": "Public report that Mauritania introduced the six-in-one vaccine on 1 July 2025."
+  },
+  {
+    "id": "gavi-mauritania",
+    "url": "https://www.gavi.org/partner-countries/africa/mauritania",
+    "why": "Gavi country page for Mauritania: vaccines supported and programme history."
+  },
+  {
+    "id": "who-newborn",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/newborn-mortality",
+    "why": "WHO public fact sheet. Orientation only, not a Mauritanian protocol."
+  },
+  {
+    "id": "who-mauritania",
+    "url": "https://www.who.int/countries/mrt",
+    "why": "WHO country page for Mauritania."
+  },
+  {
+    "id": "who-data-mauritania",
+    "url": "https://data.who.int/countries/478",
+    "why": "WHO country data for Mauritania: maternal and child indicators."
+  },
+  {
+    "id": "unicef-mauritania",
+    "url": "https://www.unicef.org/mauritania/",
+    "why": "UNICEF Mauritania: child health, nutrition and birth registration programmes."
+  },
+  {
+    "id": "apd",
+    "url": "https://www.apd.mr/",
+    "why": "Data-protection authority. Lets Happy answer what the law says about her data."
+  },
+  {
+    "id": "procedure-birth-certificate",
+    "url": "https://procedures.gov.mr/fr/procedure/1628",
+    "why": "National procedures catalogue: the birth certificate from the maternity ward, documents required, no fee."
+  },
+  {
+    "id": "commune-tvz-contact",
+    "url": "https://tvz.mr/fr/pour-nous-contacter",
+    "why": "Commune contact page and its 22 neighbourhoods in four zones."
+  },
+  {
+    "id": "commune-tvz",
+    "url": "http://tvz.mr",
+    "why": "Public site of the Commune of Tevragh Zeina."
+  }
+]
