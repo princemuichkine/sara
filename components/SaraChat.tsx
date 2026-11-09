@@ -5,6 +5,7 @@ import { copy } from "@/lib/copy.mjs";
 import { entries } from "@/lib/knowledge.mjs";
 import { packTurn } from "@/lib/turn.mjs";
 import { useLang } from "@/components/Language";
+import { SaraMark } from "@/components/SaraMark";
 import { useVoice, type VoiceState } from "@/components/useVoice";
 import { DEFAULT_VOICE, VOICES, voiceId } from "@/lib/voices.mjs";
 
@@ -103,7 +104,7 @@ export function SaraChat() {
     <section className="sara-app" aria-label={text.answerLabel}>
       <div className="thread-head">
         <span className="thread-pill">
-          <span className="thread-mark" aria-hidden />
+          <SaraMark size={30} />
           SARA
         </span>
         <div className="voices" role="group" aria-label={text.voiceStart}>

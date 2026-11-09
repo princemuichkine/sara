@@ -2,21 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-
-const steps = [
-  {
-    title: "Une mère écrit, ou elle parle",
-    body: "SARA répond par écrit et à voix haute, en hassaniya, en arabe, en français et en anglais. La mère ne paie pas.",
-  },
-  {
-    title: "La réponse vient d'un dossier relu",
-    body: "Grossesse, naissance, alimentation, vaccins, signes qui demandent de partir tout de suite. SARA ne nomme ni un médicament, ni une dose, ni un centre que la commune n'a pas confirmé.",
-  },
-  {
-    title: "Le centre de santé reste l'endroit",
-    body: "Si quelque chose ne va pas, SARA dit d'y aller maintenant. Elle ne diagnostique pas et elle ne prend pas de rendez-vous.",
-  },
-];
+import { SaraMark } from "@/components/SaraMark";
 
 export function SaraHome() {
   useEffect(() => {
@@ -25,32 +11,46 @@ export function SaraHome() {
   }, []);
 
   return (
-    <article className="sara" lang="fr" dir="ltr">
-      <header className="sara-top">
-        <p className="sara-mark">SARA</p>
-        <p className="sara-place">Nouakchott · Tevragh Zeina</p>
-      </header>
-      <h1>Les mille premiers jours, dans une commune.</h1>
-      <p className="sara-hassaniya" lang="ar" dir="rtl">
-        الألف يوم اللولين. سارا مع الأم، والأم ما تخلّص.
-      </p>
-      <p className="sara-lead">
-        SARA prépare un accompagnement gratuit pour les mères, de la grossesse jusqu'aux deux ans de l'enfant. Elle oriente. Elle ne soigne pas.
-      </p>
-      <ol>
-        {steps.map((step, index) => (
-          <li key={step.title}>
-            <span>{index + 1}</span>
-            <div>
-              <h2>{step.title}</h2>
-              <p>{step.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p className="sara-go">
-        <Link href="/ask">Parler à SARA</Link>
-      </p>
-    </article>
+    <div className="sara-home" lang="fr" dir="ltr">
+      <main>
+        <section>
+          <SaraMark size={72} />
+          <h1>Les mille premiers jours.</h1>
+          <p className="sara-lead">
+            SARA accompagne les mères, de la grossesse jusqu&apos;aux deux ans de l&apos;enfant, dans une seule commune.
+          </p>
+          <p className="sara-promise">
+            <span />
+            Gratuit pour la mère. Elle oriente. Elle ne soigne pas.
+          </p>
+          <p className="sara-hassaniya" lang="ar" dir="rtl">
+            الألف يوم اللولين. سارا مع الأم، والأم ما تخلّص.
+          </p>
+          <div className="sara-actions">
+            <Link href="/ask">Parler à SARA</Link>
+            <Link href="/docs">Documentation</Link>
+          </div>
+        </section>
+        <aside className="sara-preview" aria-label="SARA">
+          <div className="sara-preview-bar">
+            <SaraMark size={32} />
+            SARA
+          </div>
+          <p className="sara-preview-user">L&apos;enfant est chaud et ne veut pas téter.</p>
+          <p className="sara-preview-agent">
+            Allez au poste de santé maintenant. Ce n&apos;est pas un diagnostic.
+          </p>
+          <div className="sara-preview-composer">
+            <span>Écrire à SARA</span>
+            <i />
+          </div>
+        </aside>
+      </main>
+      <footer>
+        <span>Nouakchott · Tevragh Zeina</span>
+        <Link href="/ask">Assistant</Link>
+        <Link href="/docs">Docs</Link>
+      </footer>
+    </div>
   );
 }
