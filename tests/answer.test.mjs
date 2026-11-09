@@ -80,10 +80,10 @@ test("without ChatGPT the turn stays on the pack and is free", () => {
   assert.equal(turn.urgent, true);
 });
 
-test("SARA introduces herself before she searches the pack", () => {
+test("Sara introduces herself before she searches the pack", () => {
   const reply = saraReply("bonjour", "fr", entries);
   assert.equal(reply.id, "greet");
-  assert.match(reply.body, /SARA/);
+  assert.match(reply.body, /Sara/);
 });
 
 test("every entry and stage has Arabic and Hassaniya", () => {

@@ -748,6 +748,7 @@ html[dir="rtl"] .agent-bubble.urgent {
   bottom: calc(100% + 0.4rem);
   z-index: 5;
   display: grid;
+  gap: 0.25rem;
   min-width: 9rem;
   margin: 0;
   padding: 0.35rem;
@@ -848,24 +849,26 @@ body:has(.sara-home) {
   margin: 1rem 0 0;
   max-width: 28rem;
   color: rgba(60, 60, 67, 0.72);
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.45;
 }
 
 .sara-promise {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 0.2rem;
   margin: 0.75rem 0 0;
   color: rgba(60, 60, 67, 0.62);
-  font-size: 0.875rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
 }
 
 .sara-promise span {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #e2a23a;
+  flex: none;
+  margin-top: 0.38em;
+  color: #f6c35a;
+  font-size: 0.8em;
+  line-height: 1;
 }
 
 .sara-hassaniya {
@@ -916,9 +919,13 @@ body:has(.sara-home) {
   --app-send: #e2a23a;
   --app-send-ink: #1c1c1e;
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 0.85rem;
-  min-height: 28rem;
+  width: min(24rem, 100%);
+  height: min(36rem, calc(100dvh - 7rem));
+  justify-self: center;
+  overflow: hidden;
   padding: 1.1rem 1.15rem 1rem;
   border: 1px solid rgba(60, 60, 67, 0.12);
   border-radius: 28px;
@@ -1127,6 +1134,11 @@ html[dir="rtl"] .sara-preview-composer input {
     grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
     gap: 3.5rem;
   }
+
+  .sara-preview {
+    width: 26rem;
+    height: clamp(34rem, calc(100dvh - 10rem), 40rem);
+  }
 }
 
 body:has(.docs) {
@@ -1147,11 +1159,12 @@ body:has(.docs) {
 .docs-top {
   grid-column: 1 / -1;
   display: flex;
+  direction: ltr;
   align-items: center;
   justify-content: space-between;
   height: 4.25rem;
   padding: 0 1rem 0 0.85rem;
-  border-bottom: 1px solid rgba(60, 60, 67, 0.12);
+  border-bottom: 0;
   background: #ffffff;
   position: sticky;
   top: 0;
@@ -1172,15 +1185,19 @@ body:has(.docs) {
 .docs-menu {
   display: none;
   align-items: center;
-  height: 2.25rem;
-  padding: 0 0.85rem;
-  border: 1px solid rgba(60, 60, 67, 0.16);
-  border-radius: 999px;
-  background: #ffffff;
-  color: #1c1c1e;
-  font: inherit;
-  font-size: 0.9rem;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: rgba(60, 60, 67, 0.72);
   cursor: pointer;
+}
+
+.docs-scrim {
+  display: none;
 }
 
 .docs-side {
@@ -1218,7 +1235,7 @@ body:has(.docs) {
   padding: 0.2rem 0.45rem;
   color: #1c1c1e;
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: -0.02em;
   text-decoration: none;
 }
@@ -1273,12 +1290,54 @@ body:has(.docs) {
   text-transform: uppercase;
 }
 
+.docs-school-name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.85rem;
+}
+
+.docs-school-name img {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.docs-school-name span {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.docs-pin {
+  margin: 1.15rem 0 0;
+}
+
+.docs-pin a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.docs-pin a::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50% 50% 50% 0;
+  background: #f6c35a;
+  transform: rotate(-45deg);
+}
+
 .docs-article h1 {
   margin: 0.2rem 0 0;
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
 }
 
 .docs-article h2 a {
@@ -1294,11 +1353,31 @@ body:has(.docs) {
   line-height: 1.5;
 }
 
+.docs-article h1 + .docs-lead {
+  margin-top: 1.25rem;
+  color: rgba(60, 60, 67, 0.62);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.docs-article h2 + .docs-lead {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.docs-lead + .docs-body,
+.docs-lead + .school-photos,
+.docs-lead + .docs-index {
+  margin-top: 1.75rem;
+}
+
 .docs-body {
   margin: 0.85rem 0 0;
   max-width: 40rem;
   font-size: 1.05rem;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 .docs-body a {
@@ -1327,8 +1406,12 @@ body:has(.docs) {
 .docs-article > section > h2 {
   margin: 2rem 0 0.6rem;
   font-size: 1.25rem;
-  font-weight: 640;
+  font-weight: 500;
   letter-spacing: -0.03em;
+}
+
+.docs-index strong {
+  font-weight: 500;
 }
 
 .docs-prose h3 {
@@ -1446,7 +1529,20 @@ body:has(.docs) {
   font-size: 0.78rem;
 }
 
+.docs-side-name {
+  display: none;
+}
+
 @media (max-width: 800px) {
+  .docs,
+  .docs-main,
+  .docs-article,
+  .sara-home main,
+  .sara-home section {
+    direction: ltr;
+    text-align: left;
+  }
+
   .docs {
     grid-template-columns: 1fr;
   }
@@ -1455,16 +1551,97 @@ body:has(.docs) {
     display: inline-flex;
   }
 
+  .docs-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    border: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .docs.is-open .docs-scrim {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+    animation: docs-backdrop-in 0.2s ease-out;
+  }
+
   .docs-side {
-    display: none;
-    position: static;
-    max-height: none;
-    border-right: 0;
-    border-bottom: 1px solid rgba(60, 60, 67, 0.12);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 30;
+    top: auto;
+    right: 0.375rem;
+    bottom: 0.5rem;
+    left: 0.375rem;
+    max-height: min(82dvh, 680px);
+    overflow: auto;
+    margin: 0;
+    padding: 0.5rem 0.85rem 1.25rem;
+    border: 1px solid rgba(60, 60, 67, 0.12);
+    border-right: 1px solid rgba(60, 60, 67, 0.12);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 16px 48px rgba(20, 19, 18, 0.18);
+    transform: translateY(110%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .docs-side::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: 0.35rem auto 0.85rem;
+    flex: none;
+    border-radius: 999px;
+    background: rgba(28, 28, 30, 0.12);
+  }
+
+  .docs-side-name {
+    display: flex;
+    align-self: flex-start;
+    margin: 0;
+    color: inherit;
+    line-height: 0;
+    text-decoration: none;
+  }
+
+  .docs-side-name + nav {
+    margin-top: 0.35rem;
   }
 
   .docs.is-open .docs-side {
-    display: block;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    animation: docs-sheet-in 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  html[data-theme="dark"] .docs-side {
+    background: #1c1b19;
+  }
+}
+
+@keyframes docs-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes docs-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -1544,6 +1721,10 @@ html[data-theme="dark"] .sara-promise {
   color: rgba(244, 241, 234, 0.72);
 }
 
+html[data-theme="dark"] .docs-article h1 + .docs-lead {
+  color: rgba(244, 241, 234, 0.62);
+}
+
 html[data-theme="dark"] .docs-top,
 html[data-theme="dark"] .docs-side,
 html[data-theme="dark"] .sara-preview,
@@ -1558,16 +1739,28 @@ html[data-theme="dark"] .docs-pager a {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
+html[data-theme="dark"] .docs-pager span {
+  color: rgba(244, 241, 234, 0.62);
+}
+
 html[data-theme="dark"] .docs-side li a[aria-current="page"] {
   background: rgba(255, 255, 255, 0.08);
   color: #f4f1ea;
 }
 
 html[data-theme="dark"] .sara-preview-composer,
-html[data-theme="dark"] .sara-preview-composer input,
-html[data-theme="dark"] .docs-menu {
+html[data-theme="dark"] .sara-preview-composer input {
   background: #1c1b19;
   color: #f4f1ea;
+}
+
+html[data-theme="dark"] .docs-menu {
+  background: transparent;
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .docs-side::before {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 html[data-theme="dark"] .theme-switch {
@@ -1699,4 +1892,10 @@ html[data-theme="dark"] .docs-top,
 html[data-theme="dark"] body:has(.docs) {
   background: #141312;
   color: #f4f1ea;
+}
+
+@media (max-width: 800px) {
+  html[data-theme="dark"] .docs.is-open .docs-side {
+    background: #1c1b19;
+  }
 }

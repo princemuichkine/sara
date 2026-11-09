@@ -1,6 +1,8 @@
 # Product
 
-SARA helps a mother in one commune of Nouakchott through the first thousand days. She asks in Hassaniya, French, or English. The answer comes from a short pack: what to watch for, that the visit happens at the health post, and what the guide will not do.
+Sara helps a mother in Nouakchott through the first thousand days. The assistant on sara.mr is meant to answer in Hassaniya, Pulaar, Soninke, Wolof, French, and Arabic, by text or by voice, about a birth declaration, a vaccine, and a visit to the health post. The site today speaks Hassaniya, Arabic, French, and English. Pulaar, Soninke, and Wolof are not on the site yet.
+
+The same association runs École Maternelle Sara, a nursery in Cité Plage. The nursery is a page on this site. It is not the assistant, and its TikTok stays the nursery's. See [school.md](school.md).
 
 The thousand days run from pregnancy to the child's second birthday.
 

@@ -63,7 +63,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           </div>
           <header className="wrap top">
             <Link className="mark" href="/">
-              SARA
+              Sara
             </Link>
             <nav className="foot-nav" aria-label={text.title}>
               {text.nav.map(([href, label]) => (

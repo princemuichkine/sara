@@ -2,6 +2,15 @@
 
 Drafts, 4 November 2026. None of these has been sent. Each one goes out only after the exact recipient, subject, and body are approved.
 
+Checked again on 9 November 2026. Two sets of drafts exist, and both are still unsent. One set is four payment-gateway drafts. The other is twelve letters covering the gateways, CNASS, ANSADE, the Ministry of Health, Tevragh Zeina, ANRPTS, and MTNIMA.
+
+Two addresses in those drafts are wrong:
+
+- Sedad must not go to contact@sedadbank.com. That domain does not receive mail. Use info@bmi.mr.
+- The Bankily draft must not give +31 6 87 53 39 93. That is a Dutch number. BPM's own number is +222 36 37 68 02.
+
+Moosyl is the payment path to prefer. One API covers Bankily, Masrvi, Sedad, and others, at 1% per payment. Going live needs a Mauritanian tax number (NIF) and a local bank account.
+
 The association in every letter is SARA. The domain is sara.mr. The long legal name is not used. Copies of these letters sit as unsent drafts in babacar@lomi.africa. They go out from an address on sara.mr. DNS is on Cloudflare.
 
 Addresses were taken from the service's own public page, or from a government document that prints the address, on 4 November 2026.

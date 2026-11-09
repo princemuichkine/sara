@@ -14,9 +14,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const page = publicPage("en", slug);
-  if (!page) return { title: "Documentation · SARA" };
+  if (!page) return { title: "Documentation · Sara" };
   return {
-    title: `${page.title} · SARA`,
+    title: `${page.title} · Sara`,
     description: page.summary,
   };
 }

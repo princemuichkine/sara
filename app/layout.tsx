@@ -15,9 +15,9 @@ const arabic = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "SARA",
+  title: "Sara",
   description:
-    "SARA answers mothers in Mauritania, from pregnancy to a child's second birthday.",
+    "Sara answers mothers in Mauritania, from pregnancy to a child's second birthday.",
 };
 
 export default function RootLayout({

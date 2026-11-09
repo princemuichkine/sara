@@ -18,7 +18,7 @@ export function SaraHome() {
           <h1>{text.homeTitle}</h1>
           <p className="sara-lead">{text.homeLead}</p>
           <p className="sara-promise">
-            <span />
+            <span aria-hidden="true">*</span>
             {text.homePromise}
           </p>
           <div className="sara-actions">
@@ -36,7 +36,7 @@ export function SaraHome() {
             <Link href="/docs">{text.docsLabel}</Link>
           </div>
         </section>
-        <aside className="sara-preview" id="sara-preview" aria-label="Sara of Association SARA">
+        <aside className="sara-preview" id="sara-preview" aria-label="Sara">
           <SaraChat scripted />
         </aside>
       </main>

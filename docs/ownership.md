@@ -31,6 +31,14 @@ The pieces are not shared:
 
 The model may rephrase the chosen pack entry and may not add a health fact. The rules are in `lib/prompt.mjs`. The nonprofit can keep OpenAI or replace it before the pilot; only `app/api/chat` and `app/api/realtime` call a provider.
 
+## What Sara owns
+
+Sara owns the assistant: sara.mr, this repository, and the answers a mother gets there.
+
+The association also runs the nursery. The nursery owns its TikTok, [@ecole.sara2](https://www.tiktok.com/@ecole.sara2). Sara does not take that account. The public page links to it and does not invent a phone number for it.
+
+Done, for this pass, is a public nursery page that matches the place, a written record of the phone conflict, and the two bad addresses marked in the unsent letters. The letters stay unsent. Pi Shift still needs a yes or no on whether SARA is a registered Mauritanian entity. Moosyl still needs a NIF and a local bank account before any payment goes live.
+
 ## What this draft is
 
 A working seed mock-up so the product exists before the letter of intent and before the video. The legal name of the nonprofit, the récépissé, the board, and the address are not in this repo, because they are not confirmed here. Nothing in this repo has been sent to the fund, the mayor, or a partner.

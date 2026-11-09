@@ -16,7 +16,14 @@ export function DocsArticle({ slug }: { slug: string }) {
   return (
     <DocsFrame current={slug}>
       <article className="docs-article">
-        <p className="docs-kicker">SARA</p>
+        {slug === "school" ? (
+          <p className="docs-school-name">
+            <img src="/school/tiktok/logo.jpg" alt="" />
+            <span>École Sara</span>
+          </p>
+        ) : (
+          <p className="docs-kicker">Sara</p>
+        )}
         <h1>{page.title}</h1>
         <p className="docs-lead">{page.summary}</p>
         {page.images && page.images.length > 0 ? (
@@ -33,6 +40,11 @@ export function DocsArticle({ slug }: { slug: string }) {
             {paragraph}
           </p>
         ))}
+        {page.pin ? (
+          <p className="docs-pin">
+            <a href={page.pin.href}>{page.pin.label}</a>
+          </p>
+        ) : null}
         {page.link ? (
           <p className="docs-body">
             <a href={page.link.href}>{page.link.label}</a>
