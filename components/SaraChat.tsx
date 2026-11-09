@@ -187,7 +187,10 @@ export function SaraChat({ scripted = false }: { scripted?: boolean }) {
     <>
       <div className="sara-preview-bar">
         <SaraMark size={32} awake={voice.state === "live" || voice.state === "connecting"} />
-        SARA
+        <span className="sara-preview-name">
+          <strong>Sara</strong>
+          <span>of Association SARA</span>
+        </span>
       </div>
       <div className="sara-preview-thread" ref={threadRef} aria-live="polite">
         {turns.map((turn) =>

@@ -25,7 +25,7 @@ export function SaraHome() {
             <button
               type="button"
               onClick={() => {
-                document.getElementById("sara-phone")?.scrollIntoView({
+                document.getElementById("sara-preview")?.scrollIntoView({
                   behavior: "smooth",
                   block: "center",
                 });
@@ -36,15 +36,8 @@ export function SaraHome() {
             <Link href="/docs">{text.docsLabel}</Link>
           </div>
         </section>
-        <aside className="sara-phone" id="sara-phone" aria-label="SARA">
-          <div className="sara-phone-status" aria-hidden>
-            <span>9:41</span>
-            <span className="sara-phone-island" />
-            <span />
-          </div>
-          <div className="sara-preview">
-            <SaraChat scripted />
-          </div>
+        <aside className="sara-preview" id="sara-preview" aria-label="Sara of Association SARA">
+          <SaraChat scripted />
         </aside>
       </main>
     </div>
