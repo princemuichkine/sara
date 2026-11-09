@@ -69,7 +69,7 @@ export function SaraChat({ scripted = false }: { scripted?: boolean }) {
     if (!scripted || owned) return;
     const lines: ScriptLine[] = [
       { from: "mother", text: text.previewUser },
-      { from: "sara", text: text.previewAgent, urgent: true },
+      { from: "sara", text: text.previewAgent },
       { from: "mother", text: text.examples[1] ?? text.previewUser },
       { from: "sara", text: text.previewFollow },
     ];

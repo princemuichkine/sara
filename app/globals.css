@@ -899,8 +899,8 @@ body:has(.sara-home) {
 }
 
 .sara-actions button {
-  background: #1c1c1e;
-  color: #ffffff;
+  background: #f6c35a;
+  color: #1c1c1e;
 }
 
 .sara-actions a {
@@ -969,7 +969,7 @@ body:has(.sara-home) {
   margin: 0;
   padding: 8px 13px;
   border-radius: 16px;
-  background: #e2a23a;
+  background: #f6c35a;
   color: #1c1c1e;
   font-size: 15px;
   line-height: 21px;
@@ -1012,12 +1012,9 @@ body:has(.sara-home) {
   overflow-y: auto;
 }
 
-.sara-preview-agent.urgent {
-  box-shadow: inset 3px 0 0 #ff3b30;
-}
-
+.sara-preview-agent.urgent,
 html[dir="rtl"] .sara-preview-agent.urgent {
-  box-shadow: inset -3px 0 0 #ff3b30;
+  box-shadow: none;
 }
 
 .sara-preview-composer input {
@@ -1063,7 +1060,8 @@ html[dir="rtl"] .sara-preview-composer input {
 }
 
 .sara-preview .send {
-  background: #e2a23a;
+  background: #f6c35a;
+  color: #1c1c1e;
 }
 
 .sara-preview .send:disabled {
@@ -1071,8 +1069,9 @@ html[dir="rtl"] .sara-preview-composer input {
 }
 
 .sara-preview .mic.on {
-  background: #e2a23a;
-  box-shadow: 0 0 0 4px rgb(226 162 58 / 0.28);
+  background: #f6c35a;
+  color: #1c1c1e;
+  box-shadow: 0 0 0 4px rgb(246 195 90 / 0.35);
 }
 
 .sara-preview .send svg,
@@ -1585,7 +1584,7 @@ html[data-theme="dark"] .theme-switch button[aria-pressed="true"] {
 }
 
 html[data-theme="dark"] .sara-preview-user {
-  background: #e2a23a;
+  background: #f6c35a;
   color: #1c1c1e;
 }
 
@@ -1632,7 +1631,7 @@ html[data-theme="dark"] .voices button {
 html[data-theme="dark"] .sara-preview .send,
 html[data-theme="dark"] .sara-app .send,
 html[data-theme="dark"] .sara-preview .mic.on {
-  background: #e2a23a;
+  background: #f6c35a;
   color: #1c1c1e;
 }
 
@@ -1659,9 +1658,11 @@ html[data-theme="dark"] .foot-popover button {
   color: #f4f1ea;
 }
 
-html[data-theme="dark"] .sara-actions button {
-  background: #f4f1ea;
-  color: #141312;
+html[data-theme="dark"] .sara-actions button,
+html[data-theme="dark"] .sara-preview .send,
+html[data-theme="dark"] .sara-app .send {
+  background: #f6c35a;
+  color: #1c1c1e;
 }
 
 html[data-theme="dark"] .foot-popover {

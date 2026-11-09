@@ -56,7 +56,6 @@ export function SaraMark({
           <stop offset="100%" stopColor="#E7A23A" />
         </radialGradient>
       </defs>
-      <circle className="ghibli-halo" cx="50" cy="50" r="34" fill="#F6C35A" />
       <g transform="translate(50 50)">
         {rays.map((ray) => (
           <g key={ray.angle} transform={`rotate(${ray.angle})`}>
