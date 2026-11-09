@@ -7,7 +7,7 @@ import { packTurn } from "@/lib/turn.mjs";
 import { useLang } from "@/components/Language";
 import { SaraMark } from "@/components/SaraMark";
 import { useVoice, type VoiceState } from "@/components/useVoice";
-import { DEFAULT_VOICE, VOICES, voiceId } from "@/lib/voices.mjs";
+import { DEFAULT_VOICE, voiceId } from "@/lib/voices.mjs";
 
 type Turn = {
   id: number;
@@ -35,8 +35,13 @@ export function SaraChat() {
   const threadRef = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState(DEFAULT_VOICE);
   useEffect(() => {
-    const stored = window.localStorage.getItem("sara-voice");
-    if (stored) setChosen(voiceId(stored));
+    const sync = () => {
+      const stored = window.localStorage.getItem("sara-voice");
+      if (stored) setChosen(voiceId(stored));
+    };
+    sync();
+    window.addEventListener("sara-voice", sync);
+    return () => window.removeEventListener("sara-voice", sync);
   }, []);
   const voice = useVoice(lang, chosen, (from, said) => {
     setSubsidized(true);
@@ -100,41 +105,42 @@ export function SaraChat() {
 
   const ready = draft.trim().length > 0 && !waiting;
 
+  const heard = voiceLine(voice.state, text);
+
   return (
-    <section className="sara-app" aria-label={text.answerLabel}>
-      <div className="thread-head">
-        <span className="thread-pill">
-          <SaraMark size={30} />
-          SARA
-        </span>
-        <div className="voices" role="group" aria-label={text.voiceStart}>
-          {VOICES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={chosen === item.id}
-              onClick={() => {
-                setChosen(item.id);
-                window.localStorage.setItem("sara-voice", item.id);
-              }}
-            >
-              {item.name}
-            </button>
-          ))}
-        </div>
+    <>
+      <div className="sara-preview-bar">
+        <SaraMark size={32} awake={voice.state === "live" || voice.state === "connecting"} />
+        SARA
       </div>
-      <div className="thread" ref={threadRef}>
-        <p className="agent-bubble">{text.opening}</p>
-        {turns.map((turn) =>
-          turn.from === "mother" ? (
-            <p className="user-bubble" key={turn.id}>
-              {turn.text}
+      <div className="sara-preview-thread" ref={threadRef} aria-live="polite">
+        {turns.length === 0 && !waiting ? (
+          <>
+            <p className="sara-preview-user" lang={text.htmlLang} dir={text.dir}>
+              {text.previewUser}
             </p>
-          ) : (
-            <p className={turn.urgent ? "agent-bubble urgent" : "agent-bubble"} key={turn.id} role={turn.urgent ? "alert" : undefined}>
-              {turn.text}
+            <p className="sara-preview-agent" lang={text.htmlLang} dir={text.dir}>
+              {text.previewAgent}
             </p>
-          ),
+          </>
+        ) : (
+          turns.map((turn) =>
+            turn.from === "mother" ? (
+              <p className="sara-preview-user" lang={text.htmlLang} dir={text.dir} key={turn.id}>
+                {turn.text}
+              </p>
+            ) : (
+              <p
+                className={turn.urgent ? "sara-preview-agent urgent" : "sara-preview-agent"}
+                lang={text.htmlLang}
+                dir={text.dir}
+                key={turn.id}
+                role={turn.urgent ? "alert" : undefined}
+              >
+                {turn.text}
+              </p>
+            ),
+          )
         )}
         {waiting ? (
           <p className="working">
@@ -147,25 +153,19 @@ export function SaraChat() {
           </p>
         ) : null}
       </div>
-      <div className="examples">
-        {text.examples.map((example) => (
-          <button key={example} type="button" onClick={() => send(example)} disabled={waiting}>
-            {example}
-          </button>
-        ))}
-      </div>
       <form
-        className="composer"
+        className="sara-preview-composer"
         onSubmit={(event) => {
           event.preventDefault();
           void send(draft);
         }}
       >
         <input
+          id="sara-draft"
           name="message"
           aria-label={text.askPlaceholder}
           value={draft}
-          placeholder={text.askPlaceholder}
+          placeholder={text.previewPlaceholder}
           maxLength={2000}
           onChange={(event) => setDraft(event.target.value)}
         />
@@ -184,10 +184,12 @@ export function SaraChat() {
           </button>
         </div>
       </form>
-      <p className="subsidy" aria-live="polite">
-        {voiceLine(voice.state, text) ?? (subsidized ? text.subsidy : text.free)}
-      </p>
-    </section>
+      {heard || subsidized ? (
+        <p className="sara-preview-note" aria-live="polite">
+          {heard ?? text.subsidy}
+        </p>
+      ) : null}
+    </>
   );
 }
 

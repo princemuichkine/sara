@@ -1,0 +1,35 @@
+"use client";
+
+import { notFound } from "next/navigation";
+import { DocsFrame, DocsPager } from "@/components/DocsFrame";
+import { useLang } from "@/components/Language";
+import { neighborPublic, publicPage, publicSlugs } from "@/lib/doc-catalog";
+
+export function DocsArticle({ slug }: { slug: string }) {
+  const { lang } = useLang();
+  const page = publicPage(lang, slug);
+  if (!page) {
+    notFound();
+  }
+  const { previous, next } = neighborPublic(lang, slug);
+
+  return (
+    <DocsFrame current={slug}>
+      <article className="docs-article">
+        <p className="docs-kicker">SARA</p>
+        <h1>{page.title}</h1>
+        <p className="docs-lead">{page.summary}</p>
+        {page.paragraphs.map((paragraph) => (
+          <p className="docs-body" key={paragraph}>
+            {paragraph}
+          </p>
+        ))}
+        <DocsPager previous={previous} next={next} />
+      </article>
+    </DocsFrame>
+  );
+}
+
+export function isPublicDoc(slug: string): boolean {
+  return (publicSlugs as readonly string[]).includes(slug);
+}

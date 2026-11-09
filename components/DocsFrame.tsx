@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { SaraMark } from "@/components/SaraMark";
 import { useLang } from "@/components/Language";
 import { copy } from "@/lib/copy.mjs";
-import { docSections, type DocPage } from "@/lib/docs";
+import {
+  docsMenuLabel,
+  publicDocs,
+  type PublicPage,
+} from "@/lib/doc-catalog";
 
 export function DocsFrame({
   current,
@@ -15,36 +20,53 @@ export function DocsFrame({
 }) {
   const { lang } = useLang();
   const text = copy[lang];
-  const sections = {
-    Start: text.docsStart,
-    Build: text.docsBuild,
-    Care: text.docsCare,
-  };
+  const sections = publicDocs(lang);
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="docs">
-      <aside className="docs-side">
-        <Link className="docs-brand" href="/docs">
-          SARA
+    <div className={open ? "docs is-open" : "docs"}>
+      <header className="docs-top">
+        <Link className="docs-mark" href="/" aria-label="SARA">
+          <SaraMark size={40} />
+          <span>SARA</span>
         </Link>
-        <p className="docs-side-note">{text.homeLead}</p>
-        {docSections.map((section) => (
-          <nav key={section.label} aria-label={sections[section.label as keyof typeof sections]}>
-            <p>{sections[section.label as keyof typeof sections]}</p>
-            <ul>
-              {section.pages.map((page) => (
-                <li key={page.slug}>
-                  <Link href={`/docs/${page.slug}`} aria-current={current === page.slug ? "page" : undefined}>
-                    {page.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        <button
+          className="docs-menu"
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {docsMenuLabel(lang)}
+        </button>
+      </header>
+      <aside className="docs-side" aria-label={text.docsLabel}>
+        {sections.map((section) => (
+          <nav key={section.id} aria-label={section.label}>
+            <Link
+              className="docs-section"
+              href={`/docs/${section.slug}`}
+              aria-current={current === section.slug ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {section.label}
+            </Link>
+            {section.pages.length > 0 ? (
+              <ul>
+                {section.pages.map((item) => (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/docs/${item.slug}`}
+                      aria-current={current === item.slug ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </nav>
         ))}
-        <Link className="docs-back" href="/">
-          {text.docsBack}
-        </Link>
       </aside>
       <div className="docs-main">{children}</div>
     </div>
@@ -57,13 +79,13 @@ export function DocsLead() {
   return (
     <>
       <p className="docs-kicker">{text.docsKicker}</p>
-      <h1>SARA</h1>
+      <h1>{text.docsLabel}</h1>
       <p className="docs-lead">{text.docsIntro}</p>
     </>
   );
 }
 
-export function DocsPager({ previous, next }: { previous?: DocPage; next?: DocPage }) {
+export function DocsPager({ previous, next }: { previous?: PublicPage; next?: PublicPage }) {
   const { lang } = useLang();
   const text = copy[lang];
 

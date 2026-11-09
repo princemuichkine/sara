@@ -9,6 +9,7 @@ declare module "@/lib/copy.mjs" {
       htmlLang: string;
       dir: "rtl" | "ltr";
       langLabel: string;
+      langName: string;
       banner: string;
       nav: Array<[string, string]>;
       kicker: string;
@@ -53,6 +54,8 @@ declare module "@/lib/copy.mjs" {
       docsStart: string;
       docsBuild: string;
       docsCare: string;
+      settingsLabel: string;
+      voiceLabel: string;
     }
   >;
 }

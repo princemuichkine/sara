@@ -4,7 +4,7 @@ import { SaraHome } from "@/components/SaraHome";
 export const metadata: Metadata = {
   title: "SARA",
   description:
-    "SARA prépare un accompagnement gratuit pour les mères pendant les mille premiers jours, dans la commune de Tevragh Zeina.",
+    "SARA répond aux mères en Mauritanie, de la grossesse aux deux ans de l'enfant.",
 };
 
 export default function Page() {

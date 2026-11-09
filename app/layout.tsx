@@ -1,11 +1,11 @@
 import { LanguageProvider } from "@/components/Language";
 import type { Metadata } from "next";
-import { Fraunces, Noto_Naskh_Arabic } from "next/font/google";
+import { Geist, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 
-const display = Fraunces({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-geist",
 });
 
 const arabic = Noto_Naskh_Arabic({
@@ -17,7 +17,7 @@ const arabic = Noto_Naskh_Arabic({
 export const metadata: Metadata = {
   title: "SARA",
   description:
-    "SARA is a draft assistant for the first thousand days of a child's life in one commune of Nouakchott.",
+    "SARA answers mothers in Mauritania, from pregnancy to a child's second birthday.",
 };
 
 export default function RootLayout({
@@ -26,8 +26,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl" className={`${display.variable} ${arabic.variable}`}>
+    <html lang="ar" dir="rtl" className={`${sans.variable} ${arabic.variable}`} suppressHydrationWarning>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('sara-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}",
+          }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

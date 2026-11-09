@@ -1,17 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
-  <rect width="72" height="72" rx="16" fill="#FFFFFF"/>
-  <g fill="#E2A23A" transform="translate(36 36)">
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2"/>
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2" transform="rotate(45)"/>
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2" transform="rotate(90)"/>
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2" transform="rotate(135)"/>
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2" transform="rotate(180)"/>
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2" transform="rotate(225)"/>
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2" transform="rotate(270)"/>
-    <rect x="-3.2" y="-32" width="6.4" height="11" rx="3.2" transform="rotate(315)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="sun" cx="40%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#FFF3C4"/>
+      <stop offset="46%" stop-color="#F8D56A"/>
+      <stop offset="100%" stop-color="#E7A23A"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="34" fill="#F6C35A" opacity="0.3"/>
+  <g>
+    <path fill="#F3C15A" transform="translate(50 50) rotate(-6)" d="M-4.4 -14.6C-4.05 -20.27 -0.03 -24.32 0.48 -28.1C2.17 -24.86 4.18 -20.27 4.4 -14.6Z"/>
+    <path fill="#E7A63A" transform="translate(50 50) rotate(26)" d="M-3.3 -14.6C-3.04 -18.17 -1.82 -20.72 -0.36 -23.1C-0.17 -21.06 3.14 -18.17 3.3 -14.6Z"/>
+    <path fill="#F6D27A" transform="translate(50 50) rotate(58)" d="M-4.8 -14.6C-4.42 -21.11 0.16 -25.76 0.6 -30.1C2.56 -26.38 4.56 -21.11 4.8 -14.6Z"/>
+    <path fill="#E8A83C" transform="translate(50 50) rotate(96)" d="M-3.6 -14.6C-3.31 -18.8 -2.31 -21.8 -0.52 -24.6C-0.51 -22.2 3.42 -18.8 3.6 -14.6Z"/>
+    <path fill="#F2BE4E" transform="translate(50 50) rotate(128)" d="M-4.5 -14.6C-4.14 -20.69 -0.56 -25.04 0.28 -29.1C1.69 -25.62 4.27 -20.69 4.5 -14.6Z"/>
+    <path fill="#E39B32" transform="translate(50 50) rotate(164)" d="M-3.2 -14.6C-2.94 -17.96 -2 -20.36 -0.44 -22.6C-0.4 -20.68 3.04 -17.96 3.2 -14.6Z"/>
+    <path fill="#F6D27A" transform="translate(50 50) rotate(198)" d="M-4.7 -14.6C-4.32 -20.9 0.08 -25.4 0.56 -29.6C2.43 -26 4.47 -20.9 4.7 -14.6Z"/>
+    <path fill="#E8A83C" transform="translate(50 50) rotate(234)" d="M-3.5 -14.6C-3.22 -18.59 -1.58 -21.44 -0.24 -24.1C0.17 -21.82 3.33 -18.59 3.5 -14.6Z"/>
+    <path fill="#F3C15A" transform="translate(50 50) rotate(268)" d="M-4.2 -14.6C-3.86 -20.06 -0.18 -23.96 0.4 -27.6C1.92 -24.48 3.99 -20.06 4.2 -14.6Z"/>
+    <path fill="#E39B32" transform="translate(50 50) rotate(308)" d="M-3.3 -14.6C-3.04 -18.3 -2.12 -20.94 -0.48 -23.4C-0.47 -21.29 3.14 -18.3 3.3 -14.6Z"/>
   </g>
-  <circle cx="36" cy="36" r="18.5" fill="#E2A23A"/>
-  <path d="M26.5 34.2c1.3-2.1 3.4-2.1 4.7 0" fill="none" stroke="#6B3E09" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M40.8 34.2c1.3-2.1 3.4-2.1 4.7 0" fill="none" stroke="#6B3E09" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M26.5 40.2c2.6 5.4 6.2 7.6 9.5 7.6s6.9-2.2 9.5-7.6" fill="none" stroke="#6B3E09" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="17.2" fill="url(#sun)"/>
 </svg>
