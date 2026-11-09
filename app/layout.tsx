@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/Language";
 import type { Metadata } from "next";
 import { Fraunces, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
@@ -27,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${display.variable} ${arabic.variable}`}>
       <body>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

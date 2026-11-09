@@ -48,18 +48,51 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem("sara-lang", lang);
   }, [lang, ready, text.dir, text.htmlLang]);
 
+  const bare = pathname === "/" || pathname.startsWith("/docs");
+
   return (
     <LanguageContext.Provider value={{ lang, setLang: setLangState }}>
-      <div className="strip">
-        <div className="wrap">
-          <p>{text.banner}</p>
-        </div>
-      </div>
-      <header className="wrap top">
-        <Link className="mark" href="/">
-          SARA
-        </Link>
-        <div className="langs" role="group" aria-label={text.langLabel}>
+      {bare ? (
+        children
+      ) : (
+        <>
+          <div className="strip">
+            <div className="wrap">
+              <p>{text.banner}</p>
+            </div>
+          </div>
+          <header className="wrap top">
+            <Link className="mark" href="/">
+              SARA
+            </Link>
+            <nav className="foot-nav" aria-label={text.title}>
+              {text.nav.map(([href, label]) => (
+                <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <div className="langs" role="group" aria-label={text.languageLabel}>
+              {langs.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={lang === code}
+                  onClick={() => setLangState(code)}
+                >
+                  {copy[code].langLabel}
+                </button>
+              ))}
+            </div>
+          </header>
+          <main className="wrap">{children}</main>
+        </>
+      )}
+      <footer className="site-foot">
+        <span>{text.copyright}</span>
+        <Link href="/docs">{text.docsLabel}</Link>
+        <div className="langs" role="group" aria-label={text.languageLabel}>
+          <span>{text.languageLabel}</span>
           {langs.map((code) => (
             <button
               key={code}
@@ -71,20 +104,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
             </button>
           ))}
         </div>
-      </header>
-      <main className="wrap">{children}</main>
-      <footer className="foot">
-        <nav className="wrap foot-nav" aria-label={text.title}>
-          {text.nav.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={pathname === href ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
       </footer>
     </LanguageContext.Provider>
   );

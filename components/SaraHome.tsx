@@ -1,34 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
 import { SaraMark } from "@/components/SaraMark";
+import { useLang } from "@/components/Language";
+import { copy } from "@/lib/copy.mjs";
 
 export function SaraHome() {
-  useEffect(() => {
-    document.documentElement.lang = "fr";
-    document.documentElement.dir = "ltr";
-  }, []);
+  const { lang } = useLang();
+  const text = copy[lang];
 
   return (
-    <div className="sara-home" lang="fr" dir="ltr">
+    <div className="sara-home" lang={text.htmlLang} dir={text.dir}>
       <main>
         <section>
           <SaraMark size={72} />
-          <h1>Les mille premiers jours.</h1>
-          <p className="sara-lead">
-            SARA accompagne les mères, de la grossesse jusqu&apos;aux deux ans de l&apos;enfant, dans une seule commune.
-          </p>
+          <h1>{text.homeTitle}</h1>
+          <p className="sara-lead">{text.homeLead}</p>
           <p className="sara-promise">
             <span />
-            Gratuit pour la mère. Elle oriente. Elle ne soigne pas.
-          </p>
-          <p className="sara-hassaniya" lang="ar" dir="rtl">
-            الألف يوم اللولين. سارا مع الأم، والأم ما تخلّص.
+            {text.homePromise}
           </p>
           <div className="sara-actions">
-            <Link href="/ask">Parler à SARA</Link>
-            <Link href="/docs">Documentation</Link>
+            <Link href="/ask">{text.homeTalk}</Link>
+            <Link href="/docs">{text.docsLabel}</Link>
           </div>
         </section>
         <aside className="sara-preview" aria-label="SARA">
@@ -36,21 +30,29 @@ export function SaraHome() {
             <SaraMark size={32} />
             SARA
           </div>
-          <p className="sara-preview-user">L&apos;enfant est chaud et ne veut pas téter.</p>
-          <p className="sara-preview-agent">
-            Allez au poste de santé maintenant. Ce n&apos;est pas un diagnostic.
-          </p>
-          <div className="sara-preview-composer">
-            <span>Écrire à SARA</span>
-            <i />
-          </div>
+          <p className="sara-preview-user">{text.previewUser}</p>
+          <p className="sara-preview-agent">{text.previewAgent}</p>
+          <Link className="sara-preview-composer" href="/ask">
+            <span>{text.previewPlaceholder}</span>
+            <SendMark />
+          </Link>
         </aside>
       </main>
-      <footer>
-        <span>Nouakchott · Tevragh Zeina</span>
-        <Link href="/ask">Assistant</Link>
-        <Link href="/docs">Docs</Link>
-      </footer>
     </div>
+  );
+}
+
+function SendMark() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+      <path
+        d="M12 19V6M6.5 11.5 12 6l5.5 5.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

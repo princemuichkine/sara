@@ -35,6 +35,24 @@ declare module "@/lib/copy.mjs" {
       voiceLive: string;
       voiceOff: string;
       voiceDenied: string;
+      copyright: string;
+      docsLabel: string;
+      languageLabel: string;
+      homeTitle: string;
+      homeLead: string;
+      homePromise: string;
+      homeTalk: string;
+      previewUser: string;
+      previewAgent: string;
+      previewPlaceholder: string;
+      docsKicker: string;
+      docsIntro: string;
+      docsPrevious: string;
+      docsNext: string;
+      docsBack: string;
+      docsStart: string;
+      docsBuild: string;
+      docsCare: string;
     }
   >;
 }
