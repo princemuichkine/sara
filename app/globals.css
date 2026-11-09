@@ -498,14 +498,22 @@ html[dir="rtl"] .agent-bubble.urgent {
 .sara-app .composer {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-height: 46px;
   margin-top: 8px;
-  padding: 4px 4px 4px 14px;
+  padding-block: 4px;
+  padding-inline: 14px 4px;
   border: 1px solid var(--app-glass-border);
   border-radius: 22px;
   background: #ffffff;
   box-shadow: var(--app-shadow);
+}
+
+.sara-app .composer-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
 }
 
 .sara-app .composer input {
@@ -517,6 +525,7 @@ html[dir="rtl"] .agent-bubble.urgent {
   font-size: 17px;
   line-height: 22px;
   color: var(--app-text);
+  text-align: start;
   outline: none;
 }
 
@@ -586,8 +595,8 @@ html[dir="rtl"] .agent-bubble.urgent {
 
 .sara-app .mic.on {
   background: var(--app-blue);
-  color: #fff;
-  box-shadow: 0 0 0 4px rgb(37 99 235 / 0.18);
+  color: #1c1c1e;
+  box-shadow: 0 0 0 4px rgb(226 162 58 / 0.28);
 }
 
 .subsidy {
@@ -815,21 +824,29 @@ body:has(.sara-home) {
 .sara-preview-composer {
   display: flex;
   align-items: center;
+  gap: 8px;
   margin-top: auto;
   min-height: 46px;
-  padding: 4px 4px 4px 14px;
+  padding-block: 4px;
+  padding-inline: 14px 4px;
   border: 1px solid rgba(60, 60, 67, 0.16);
   border-radius: 22px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  color: rgba(60, 60, 67, 0.4);
+  color: rgba(60, 60, 67, 0.45);
   font-size: 17px;
   text-decoration: none;
 }
 
+.sara-preview-composer span {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+
 .sara-preview-composer svg {
+  flex: none;
   width: 36px;
   height: 36px;
-  margin-left: auto;
   padding: 9px;
   border-radius: 18px;
   background: #e2a23a;

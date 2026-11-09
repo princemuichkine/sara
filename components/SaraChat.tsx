@@ -169,18 +169,20 @@ export function SaraChat() {
           maxLength={2000}
           onChange={(event) => setDraft(event.target.value)}
         />
-        <button
-          className={calling ? "mic on" : "mic"}
-          type="button"
-          aria-label={calling ? text.voiceStop : text.voiceStart}
-          aria-pressed={calling}
-          onClick={() => (calling ? voice.hangUp() : void voice.start())}
-        >
-          <Mic />
-        </button>
-        <button className="send" type="submit" aria-label={text.askButton} disabled={!ready}>
-          <ArrowUp />
-        </button>
+        <div className="composer-actions">
+          <button
+            className={calling ? "mic on" : "mic"}
+            type="button"
+            aria-label={calling ? text.voiceStop : text.voiceStart}
+            aria-pressed={calling}
+            onClick={() => (calling ? voice.hangUp() : void voice.start())}
+          >
+            <Mic />
+          </button>
+          <button className="send" type="submit" aria-label={text.askButton} disabled={!ready}>
+            <ArrowUp />
+          </button>
+        </div>
       </form>
       <p className="subsidy" aria-live="polite">
         {voiceLine(voice.state, text) ?? (subsidized ? text.subsidy : text.free)}
