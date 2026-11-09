@@ -1562,3 +1562,105 @@ html[data-theme="dark"] .sara-preview-user {
   background: #2a2926;
   color: #f4f1ea;
 }
+
+html[data-theme="dark"] .sara-app,
+html[data-theme="dark"] .sara-preview {
+  --app-text: #f4f1ea;
+  --app-secondary: rgba(244, 241, 234, 0.72);
+  --app-tertiary: rgba(244, 241, 234, 0.46);
+  --app-bubble: #2a2926;
+  --app-glass: rgba(28, 27, 25, 0.92);
+  --app-glass-border: rgba(255, 255, 255, 0.14);
+  --app-send: #e2a23a;
+  --app-send-ink: #1c1c1e;
+  background: #141312;
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .sara-preview {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .sara-preview-bar,
+html[data-theme="dark"] .thread-pill {
+  background: #1c1b19;
+  color: #f4f1ea;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .sara-preview .mic,
+html[data-theme="dark"] .sara-app .mic,
+html[data-theme="dark"] .voices button {
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .sara-preview .send,
+html[data-theme="dark"] .sara-app .send,
+html[data-theme="dark"] .sara-preview .mic.on {
+  background: #e2a23a;
+  color: #1c1c1e;
+}
+
+html[data-theme="dark"] .sara-preview-composer,
+html[data-theme="dark"] .sara-app .composer {
+  background: #1c1b19;
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .sara-preview-note,
+html[data-theme="dark"] .subsidy,
+html[data-theme="dark"] .sara-preview-composer input::placeholder,
+html[data-theme="dark"] .sara-app .composer input::placeholder {
+  color: rgba(244, 241, 234, 0.46);
+}
+
+html[data-theme="dark"] .sara-actions a,
+html[data-theme="dark"] .docs-body a,
+html[data-theme="dark"] .docs-mark,
+html[data-theme="dark"] .docs-brand,
+html[data-theme="dark"] .docs-pager a,
+html[data-theme="dark"] .sara-home footer a,
+html[data-theme="dark"] .foot-popover button {
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .sara-actions button {
+  background: #f4f1ea;
+  color: #141312;
+}
+
+html[data-theme="dark"] .foot-popover {
+  background: #1c1b19;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .foot-popover p,
+html[data-theme="dark"] .docs-side-note,
+html[data-theme="dark"] .docs-index span {
+  color: rgba(244, 241, 234, 0.62);
+}
+
+html[data-theme="dark"] .foot-popover button:hover,
+html[data-theme="dark"] .foot-popover button[aria-selected="true"],
+html[data-theme="dark"] .foot-popover button[aria-pressed="true"],
+html[data-theme="dark"] .foot-item:hover,
+html[data-theme="dark"] .foot-gear:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .theme-switch button {
+  color: rgba(244, 241, 234, 0.55);
+}
+
+html[data-theme="dark"] .theme-switch button[aria-pressed="true"] {
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .docs,
+html[data-theme="dark"] .docs-side,
+html[data-theme="dark"] .docs-top,
+html[data-theme="dark"] body:has(.docs) {
+  background: #141312;
+  color: #f4f1ea;
+}
