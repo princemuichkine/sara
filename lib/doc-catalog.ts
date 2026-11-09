@@ -1,10 +1,22 @@
 export type DocLang = "hassaniya" | "ar" | "fr" | "en";
 
+export type PublicImage = {
+  src: string;
+  alt: string;
+};
+
+export type PublicLink = {
+  href: string;
+  label: string;
+};
+
 export type PublicPage = {
   slug: string;
   title: string;
   summary: string;
   paragraphs: string[];
+  images?: PublicImage[];
+  link?: PublicLink;
 };
 
 export type PublicSection = {
@@ -14,6 +26,8 @@ export type PublicSection = {
   summary: string;
   paragraphs: string[];
   pages: PublicPage[];
+  images?: PublicImage[];
+  link?: PublicLink;
 };
 
 type PageCopy = Omit<PublicPage, "slug">;
@@ -24,36 +38,64 @@ const school: Record<DocLang, PageCopy> = {
     summary: "SARA is also a primary school in Nouakchott.",
     paragraphs: [
       "SARA is the name of a primary school in Nouakchott, and the name of this assistant.",
-      "The school teaches children. This site does not publish class lists, fees, or family records.",
-      "Public information about the school will be added here.",
+      "The school is in Nouakchott. Classes are taught in French and Arabic, with about twenty children in a class.",
+      "It does not publish class lists, fees, or family records.",
+      "Enrolment is by WhatsApp.",
     ],
+    images: [
+      { src: "/school/mark.png", alt: "École Sara" },
+      { src: "/school/kid1.png", alt: "A child at École Sara" },
+      { src: "/school/kid2.png", alt: "Learning at École Sara" },
+    ],
+    link: { href: "https://wa.me/22246413991", label: "Enrol on WhatsApp · +222 46 41 39 91" },
   },
   fr: {
     title: "L'école",
     summary: "SARA est aussi une école primaire à Nouakchott.",
     paragraphs: [
       "SARA est le nom d'une école primaire à Nouakchott, et le nom de cette assistante.",
-      "L'école enseigne aux enfants. Ce site ne publie ni listes de classes, ni frais, ni dossiers de familles.",
-      "Les informations publiques sur l'école seront ajoutées ici.",
+      "L'école est à Nouakchott. Les classes se font en français et en arabe, avec une vingtaine d'enfants par classe.",
+      "Elle ne publie ni listes de classes, ni frais, ni dossiers de familles.",
+      "L'inscription se fait par WhatsApp.",
     ],
+    images: [
+      { src: "/school/mark.png", alt: "École Sara" },
+      { src: "/school/kid1.png", alt: "Un enfant de l'École Sara" },
+      { src: "/school/kid2.png", alt: "Apprentissage à l'École Sara" },
+    ],
+    link: { href: "https://wa.me/22246413991", label: "S'inscrire sur WhatsApp · +222 46 41 39 91" },
   },
   ar: {
     title: "المدرسة",
     summary: "سارا أيضاً مدرسة ابتدائية في نواكشوط.",
     paragraphs: [
       "سارا اسم مدرسة ابتدائية في نواكشوط، واسم هذه المساعدة.",
-      "المدرسة تعلّم الأطفال. هذا الموقع لا ينشر قوائم الأقسام ولا الرسوم ولا ملفات العائلات.",
-      "ستُضاف هنا المعلومات العامة عن المدرسة.",
+      "المدرسة في نواكشوط. الدروس بالفرنسية والعربية، وحوالي عشرين طفلاً في القسم.",
+      "لا تنشر قوائم الأقسام ولا الرسوم ولا ملفات العائلات.",
+      "التسجيل عبر واتساب.",
     ],
+    images: [
+      { src: "/school/mark.png", alt: "مدرسة سارا" },
+      { src: "/school/kid1.png", alt: "طفل في مدرسة سارا" },
+      { src: "/school/kid2.png", alt: "التعلّم في مدرسة سارا" },
+    ],
+    link: { href: "https://wa.me/22246413991", label: "التسجيل عبر واتساب · +222 46 41 39 91" },
   },
   hassaniya: {
     title: "المدرسة",
     summary: "سارا بعدا مدرسة ابتدائية في نواكشوط.",
     paragraphs: [
       "سارا اسم مدرسة ابتدائية في نواكشوط، واسم هاذي المساعدة.",
-      "المدرسة تقرّي العيال. هاذ الموقع ما ينشر لوائح الأقسام ولا الرسوم ولا ملفات العائلات.",
-      "المعلومات العامة على المدرسة تزيد هنا.",
+      "المدرسة في نواكشوط. الدروس بالفرنسية والعربية، وحوالي عشرين طفل في القسم.",
+      "ما تنشر لوائح الأقسام ولا الرسوم ولا ملفات العائلات.",
+      "التسجيل عبر واتساب.",
     ],
+    images: [
+      { src: "/school/mark.png", alt: "مدرسة سارا" },
+      { src: "/school/kid1.png", alt: "طفل في مدرسة سارا" },
+      { src: "/school/kid2.png", alt: "التعلّم في مدرسة سارا" },
+    ],
+    link: { href: "https://wa.me/22246413991", label: "التسجيل عبر واتساب · +222 46 41 39 91" },
   },
 };
 
@@ -313,7 +355,16 @@ function section(
   body: PageCopy,
   pages: PublicPage[],
 ): PublicSection {
-  return { id, slug, label, summary: body.summary, paragraphs: body.paragraphs, pages };
+  return {
+    id,
+    slug,
+    label,
+    summary: body.summary,
+    paragraphs: body.paragraphs,
+    pages,
+    images: body.images,
+    link: body.link,
+  };
 }
 
 export function publicDocs(lang: DocLang): PublicSection[] {
@@ -330,7 +381,13 @@ export function publicDocs(lang: DocLang): PublicSection[] {
 
 export function publicPages(lang: DocLang): PublicPage[] {
   return publicDocs(lang).flatMap((item) => [
-    page(item.slug, { title: item.label, summary: item.summary, paragraphs: item.paragraphs }),
+    page(item.slug, {
+      title: item.label,
+      summary: item.summary,
+      paragraphs: item.paragraphs,
+      images: item.images,
+      link: item.link,
+    }),
     ...item.pages,
   ]);
 }

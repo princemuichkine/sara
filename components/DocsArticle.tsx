@@ -19,11 +19,25 @@ export function DocsArticle({ slug }: { slug: string }) {
         <p className="docs-kicker">SARA</p>
         <h1>{page.title}</h1>
         <p className="docs-lead">{page.summary}</p>
+        {page.images && page.images.length > 0 ? (
+          <ul className="school-photos">
+            {page.images.map((image) => (
+              <li key={image.src}>
+                <img src={image.src} alt={image.alt} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {page.paragraphs.map((paragraph) => (
           <p className="docs-body" key={paragraph}>
             {paragraph}
           </p>
         ))}
+        {page.link ? (
+          <p className="docs-body">
+            <a href={page.link.href}>{page.link.label}</a>
+          </p>
+        ) : null}
         <DocsPager previous={previous} next={next} />
       </article>
     </DocsFrame>
