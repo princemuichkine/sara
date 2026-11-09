@@ -25,12 +25,17 @@ type Reply = {
 
 let turnId = 0;
 
-export function SaraChat() {
+const CHAR_MS = 34;
+
+type ScriptLine = { from: "mother" | "sara"; text: string; urgent?: boolean };
+
+export function SaraChat({ scripted = false }: { scripted?: boolean }) {
   const { lang } = useLang();
   const text = copy[lang];
   const [draft, setDraft] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [waiting, setWaiting] = useState(false);
+  const [owned, setOwned] = useState(false);
   const [subsidized, setSubsidized] = useState(false);
   const threadRef = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState(DEFAULT_VOICE);
@@ -58,11 +63,82 @@ export function SaraChat() {
 
   useEffect(() => {
     threadRef.current?.scrollTo({ top: threadRef.current.scrollHeight });
-  }, [turns, waiting]);
+  }, [turns, waiting, draft]);
+
+  useEffect(() => {
+    if (!scripted || owned) return;
+    const lines: ScriptLine[] = [
+      { from: "mother", text: text.previewUser },
+      { from: "sara", text: text.previewAgent, urgent: true },
+      { from: "mother", text: text.examples[1] ?? text.previewUser },
+      { from: "sara", text: text.previewFollow },
+    ];
+    let cancelled = false;
+    const timers: number[] = [];
+    const later = (ms: number, run: () => void) => {
+      timers.push(window.setTimeout(() => { if (!cancelled) run(); }, ms));
+    };
+    const play = () => {
+      setTurns([]);
+      setDraft("");
+      setWaiting(false);
+      let t = 700;
+      for (const line of lines) {
+        if (line.from === "mother") {
+          later(t, () => setDraft(""));
+          for (let i = 1; i <= line.text.length; i += 1) {
+            const chars = line.text.slice(0, i);
+            later(t, () => setDraft(chars));
+            t += CHAR_MS;
+          }
+          t += 420;
+          const spoken = line.text;
+          later(t, () => {
+            setDraft("");
+            setTurns((current) => [...current, { id: ++turnId, from: "mother", text: spoken, urgent: false }]);
+          });
+          t += 280;
+        } else {
+          later(t, () => setWaiting(true));
+          t += 900;
+          const spoken = line.text;
+          const urgent = Boolean(line.urgent);
+          later(t, () => {
+            setWaiting(false);
+            setTurns((current) => [...current, { id: ++turnId, from: "sara", text: "", urgent }]);
+          });
+          const words = spoken.split(/(\s+)/);
+          let built = "";
+          for (const word of words) {
+            built += word;
+            const shown = built;
+            later(t, () => {
+              setTurns((current) => {
+                const next = current.slice();
+                const last = next[next.length - 1];
+                if (last?.from === "sara") next[next.length - 1] = { ...last, text: shown };
+                return next;
+              });
+            });
+            t += 42;
+          }
+          t += 2200;
+        }
+      }
+      t += 1600;
+      later(t, play);
+    };
+    play();
+    return () => {
+      cancelled = true;
+      for (const id of timers) window.clearTimeout(id);
+    };
+  }, [owned, scripted, text.examples, text.previewAgent, text.previewFollow, text.previewUser]);
 
   async function send(value: string) {
     const message = value.trim();
     if (!message || waiting) return;
+    setOwned(true);
     const history = [...turns, { id: ++turnId, from: "mother" as const, text: message, urgent: false }];
     setTurns(history);
     setDraft("");
@@ -114,17 +190,7 @@ export function SaraChat() {
         SARA
       </div>
       <div className="sara-preview-thread" ref={threadRef} aria-live="polite">
-        {turns.length === 0 && !waiting ? (
-          <>
-            <p className="sara-preview-user" lang={text.htmlLang} dir={text.dir}>
-              {text.previewUser}
-            </p>
-            <p className="sara-preview-agent" lang={text.htmlLang} dir={text.dir}>
-              {text.previewAgent}
-            </p>
-          </>
-        ) : (
-          turns.map((turn) =>
+        {turns.map((turn) =>
             turn.from === "mother" ? (
               <p className="sara-preview-user" lang={text.htmlLang} dir={text.dir} key={turn.id}>
                 {turn.text}
@@ -140,7 +206,6 @@ export function SaraChat() {
                 {turn.text}
               </p>
             ),
-          )
         )}
         {waiting ? (
           <p className="working">
@@ -167,7 +232,11 @@ export function SaraChat() {
           value={draft}
           placeholder={text.previewPlaceholder}
           maxLength={2000}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => {
+            setOwned(true);
+            setDraft(event.target.value);
+          }}
+          onFocus={() => setOwned(true)}
         />
         <div className="composer-actions">
           <button

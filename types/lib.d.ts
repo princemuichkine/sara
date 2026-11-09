@@ -45,6 +45,7 @@ declare module "@/lib/copy.mjs" {
       homeTalk: string;
       previewUser: string;
       previewAgent: string;
+      previewFollow: string;
       previewPlaceholder: string;
       docsKicker: string;
       docsIntro: string;

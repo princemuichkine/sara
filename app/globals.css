@@ -908,6 +908,35 @@ body:has(.sara-home) {
   color: #1c1c1e;
 }
 
+.sara-phone {
+  width: min(100%, 24.5rem);
+  margin-inline: auto;
+  padding: 0.7rem 0.55rem 0.85rem;
+  border: 1px solid rgba(60, 60, 67, 0.16);
+  border-radius: 2.4rem;
+  background: #141312;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+.sara-phone-status {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 1.6rem;
+  padding: 0 0.85rem 0.35rem;
+  color: #f4f1ea;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sara-phone-island {
+  width: 4.5rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #000;
+}
+
 .sara-preview {
   --app-text: #1c1c1e;
   --app-secondary: rgba(60, 60, 67, 0.6);
