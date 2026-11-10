@@ -1,4 +1,6 @@
+import { FaviconRing } from "@/components/FaviconRing";
 import { LanguageProvider } from "@/components/Language";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Geist, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
@@ -34,7 +36,9 @@ export default function RootLayout({
               "try{var t=localStorage.getItem('sara-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}",
           }}
         />
+        <FaviconRing />
         <LanguageProvider>{children}</LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );

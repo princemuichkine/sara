@@ -401,15 +401,17 @@ html[dir="rtl"] .sara-app {
   direction: ltr;
   align-items: center;
   gap: 8px;
-  height: 46px;
-  padding: 0 18px 0 7px;
+  height: 42px;
+  padding: 0 16px 0 6px;
   border: 1px solid var(--app-glass-border);
   border-radius: 999px;
   background: var(--app-glass);
   box-shadow: var(--app-shadow);
-  font-size: 17px;
-  line-height: 22px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, var(--font-geist), sans-serif;
+  font-size: 15px;
+  line-height: 20px;
   font-weight: 600;
+  -webkit-font-smoothing: antialiased;
 }
 
 .sara-icon {
@@ -857,9 +859,10 @@ body:has(.sara-home) {
   display: flex;
   align-items: flex-start;
   gap: 0.2rem;
+  max-width: 28rem;
   margin: 0.75rem 0 0;
   color: rgba(60, 60, 67, 0.62);
-  font-size: 1.25rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
@@ -922,15 +925,241 @@ body:has(.sara-home) {
   flex: none;
   flex-direction: column;
   gap: 0.85rem;
-  width: min(24rem, 100%);
-  height: min(36rem, calc(100dvh - 7rem));
+  width: min(42rem, 100%);
+  height: min(40rem, calc(100dvh - 6rem));
   justify-self: center;
   overflow: hidden;
-  padding: 1.1rem 1.15rem 1rem;
+  padding: 0;
   border: 1px solid rgba(60, 60, 67, 0.12);
   border-radius: 28px;
   background: #ffffff;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.sara-demo {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sara-chats {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 11.25rem;
+  margin: 0;
+  padding: 0.85rem 0.55rem;
+  border-inline-end: 1px solid rgba(60, 60, 67, 0.12);
+  overflow-y: auto;
+}
+
+.sara-chats p {
+  margin: 0 0.45rem 0.35rem;
+  color: rgba(60, 60, 67, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sara-chats button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sara-chats button[aria-current="true"] {
+  background: rgba(226, 162, 58, 0.16);
+}
+
+.sara-chats strong {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.sara-chats span {
+  color: rgba(60, 60, 67, 0.55);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.sara-demo-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.85rem 0.9rem 0.75rem;
+}
+
+.sara-demo-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+}
+
+.sara-chats-toggle {
+  display: none;
+}
+
+.sara-live {
+  display: inline-flex;
+  direction: ltr;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+  padding: 0 4px 0 6px;
+  border: 1px solid rgba(60, 60, 67, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.sara-live button,
+.sara-hangup {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #1c1c1e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sara-hangup {
+  background: #ff3b30;
+  color: #ffffff;
+}
+
+.sara-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  max-width: 100%;
+}
+
+.care-card {
+  width: min(100%, 22rem);
+  margin: 0;
+  padding: 0.75rem 0.8rem 0.7rem;
+  border: 1px solid rgba(60, 60, 67, 0.12);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.care-kicker,
+.care-foot {
+  margin: 0;
+  color: rgba(60, 60, 67, 0.55);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.care-card h3,
+.care-lead {
+  margin: 0.2rem 0 0.45rem;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+}
+
+.care-lead {
+  font-weight: 400;
+  color: rgba(28, 28, 30, 0.82);
+}
+
+.care-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.care-card li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.care-card strong,
+.care-name {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.care-name {
+  color: inherit;
+  font-weight: 600;
+}
+
+.care-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.care-route,
+.care-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.care-route svg,
+.care-call svg {
+  flex: none;
+}
+
+.care-route {
+  border: 1px solid rgba(60, 60, 67, 0.16);
+  background: transparent;
+  color: #1c1c1e;
+}
+
+.care-call {
+  background: #f6c35a;
+  color: #1c1c1e;
+}
+
+.care-call small {
+  color: rgba(28, 28, 30, 0.62);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.care-card li span {
+  color: rgba(60, 60, 67, 0.72);
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .sara-preview-bar {
@@ -939,21 +1168,27 @@ body:has(.sara-home) {
   align-items: center;
   align-self: center;
   gap: 8px;
-  height: 46px;
-  padding: 0 18px 0 7px;
+  height: 42px;
+  padding: 0 16px 0 6px;
   border: 1px solid rgba(60, 60, 67, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.86);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, var(--font-geist), sans-serif;
   font-size: 15px;
   line-height: 20px;
   font-weight: 600;
+  -webkit-font-smoothing: antialiased;
 }
 
 .sara-preview-name {
-  display: flex;
+  display: block;
   min-width: 0;
-  flex-direction: column;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  line-height: 20px;
 }
 
 .sara-preview-name strong {
@@ -1136,8 +1371,42 @@ html[dir="rtl"] .sara-preview-composer input {
   }
 
   .sara-preview {
-    width: 26rem;
-    height: clamp(34rem, calc(100dvh - 10rem), 40rem);
+    width: min(42rem, 100%);
+    height: clamp(36rem, calc(100dvh - 8rem), 44rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .sara-chats {
+    display: none;
+  }
+
+  .sara-demo.is-open .sara-chats {
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    inset: 0 auto 0 0;
+    width: min(16rem, 80%);
+    background: #ffffff;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .sara-preview {
+    position: relative;
+  }
+
+  .sara-chats-toggle {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid rgba(60, 60, 67, 0.16);
+    border-radius: 999px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
   }
 }
 
@@ -1779,6 +2048,54 @@ html[data-theme="dark"] .theme-switch button[aria-pressed="true"] {
 html[data-theme="dark"] .sara-preview-user {
   background: #f6c35a;
   color: #1c1c1e;
+}
+
+html[data-theme="dark"] .sara-preview-agent,
+html[data-theme="dark"] .care-card,
+html[data-theme="dark"] .sara-live,
+html[data-theme="dark"] .sara-chats-toggle,
+html[data-theme="dark"] .sara-demo.is-open .sara-chats {
+  background: #1c1b19;
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .sara-chats,
+html[data-theme="dark"] .care-card,
+html[data-theme="dark"] .sara-live,
+html[data-theme="dark"] .sara-chats-toggle {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .sara-chats span,
+html[data-theme="dark"] .sara-chats p,
+html[data-theme="dark"] .care-kicker,
+html[data-theme="dark"] .care-foot,
+html[data-theme="dark"] .care-card li span,
+html[data-theme="dark"] .care-lead {
+  color: rgba(244, 241, 234, 0.72);
+}
+
+html[data-theme="dark"] .sara-live button {
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .sara-hangup {
+  background: #ff3b30;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .care-route {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f4f1ea;
+}
+
+html[data-theme="dark"] .care-call {
+  background: #f6c35a;
+  color: #1c1c1e;
+}
+
+html[data-theme="dark"] .care-call small {
+  color: rgba(28, 28, 30, 0.62);
 }
 
 html[data-theme="dark"] .sara-preview-agent {

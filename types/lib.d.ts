@@ -162,6 +162,54 @@ declare module "@/lib/turn.mjs" {
   };
 }
 
+declare module "@/lib/demo.mjs" {
+  export type DemoCard = "hospital" | "vaccine";
+  export type DemoLine = {
+    from: "mother" | "sara";
+    text: string;
+    urgent?: boolean;
+    card?: DemoCard;
+  };
+  export type DemoThread = {
+    id: string;
+    title: string;
+    blurb: string;
+    lines: DemoLine[];
+  };
+  export function demoThreads(lang: SaraLang): DemoThread[];
+  export function demoChrome(lang: SaraLang): {
+    chats: string;
+    mute: string;
+    unmute: string;
+    open: string;
+  };
+  export function hospitalCopy(lang: SaraLang): {
+    kicker: string;
+    lead: string;
+    route: string;
+    call: string;
+    places: Array<{
+      name: string;
+      place: string;
+      note: string;
+      href: string;
+      tel: string;
+      phone: string;
+      lat: number;
+      lng: number;
+    }>;
+  };
+  export function vaccineCopy(lang: SaraLang): {
+    kicker: string;
+    name: string;
+    plain: string;
+    covers: Array<[string, string]>;
+    earlierKicker: string;
+    earlier: Array<[string, string]>;
+    foot: string;
+  };
+}
+
 declare module "@/lib/legal.mjs" {
   export const legal: Record<
     SaraLang,

@@ -14,6 +14,7 @@ type ServerEvent = {
 
 export function useVoice(lang: Lang, voice: string, onHeard: Heard) {
   const [state, setState] = useState<VoiceState>("idle");
+  const [muted, setMuted] = useState(false);
   const peer = useRef<RTCPeerConnection | null>(null);
   const mic = useRef<MediaStream | null>(null);
   const speaker = useRef<HTMLAudioElement | null>(null);
@@ -32,8 +33,19 @@ export function useVoice(lang: Lang, voice: string, onHeard: Heard) {
 
   const hangUp = useCallback(() => {
     stop();
+    setMuted(false);
     setState("idle");
   }, [stop]);
+
+  const mute = useCallback(() => {
+    setMuted((current) => {
+      const next = !current;
+      mic.current?.getAudioTracks().forEach((track) => {
+        track.enabled = !next;
+      });
+      return next;
+    });
+  }, []);
 
   const start = useCallback(async () => {
     if (peer.current) return;
@@ -126,5 +138,5 @@ export function useVoice(lang: Lang, voice: string, onHeard: Heard) {
     if (peer.current) hangUp();
   }, [lang, voice, hangUp]);
 
-  return { state, start, hangUp };
+  return { state, start, hangUp, muted, mute };
 }

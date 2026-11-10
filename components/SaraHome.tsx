@@ -14,7 +14,7 @@ export function SaraHome() {
     <div className="sara-home">
       <main>
         <section lang={text.htmlLang} dir={text.dir}>
-          <SaraMark size={72} />
+          <SaraMark size={72} greet />
           <h1>{text.homeTitle}</h1>
           <p className="sara-lead">{text.homeLead}</p>
           <p className="sara-promise">

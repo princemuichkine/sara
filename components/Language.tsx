@@ -78,9 +78,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       )}
       <footer className="site-foot">
         <span className="foot-item">{text.copyright}</span>
-        <Link className="foot-item" href="/docs">
-          {text.docsLabel}
-        </Link>
+        {pathname === "/" ? null : (
+          <Link className="foot-item" href="/docs">
+            {text.docsLabel}
+          </Link>
+        )}
         <LanguageSwitch />
         <ThemeSwitch />
       </footer>
