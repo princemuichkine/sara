@@ -20,7 +20,7 @@ const arabic = Noto_Naskh_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: siteTitle,
+    absolute: siteTitle,
   },
   description: descriptionAr,
   alternates: {
