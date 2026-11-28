@@ -1,5 +1,6 @@
 import { FaviconRing } from "@/components/FaviconRing";
 import { LanguageProvider } from "@/components/Language";
+import { descriptionAr, descriptionFr, siteTitle, siteUrl } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Geist, Noto_Naskh_Arabic } from "next/font/google";
@@ -17,9 +18,30 @@ const arabic = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Sara",
-  description:
-    "Sara answers mothers in Mauritania, from pregnancy to a child's second birthday.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    absolute: siteTitle,
+  },
+  description: descriptionAr,
+  alternates: {
+    canonical: "/",
+    languages: {
+      ar: "/",
+      "ar-MR": "/",
+      fr: "/",
+      en: "/",
+      "x-default": "/",
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "ar",
+    alternateLocale: ["ar_MR", "fr_FR", "en_US"],
+    url: "/",
+    siteName: "Sara",
+    title: siteTitle,
+    description: descriptionAr,
+  },
 };
 
 export default function RootLayout({
@@ -29,6 +51,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ar" dir="rtl" className={`${sans.variable} ${arabic.variable}`} suppressHydrationWarning>
+      <head>
+        <meta lang="fr" name="description" content={descriptionFr} />
+      </head>
       <body>
         <script
           dangerouslySetInnerHTML={{
