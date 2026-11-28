@@ -21,4 +21,4 @@ Do not print one of these as the nursery's number. They do not agree.
 
 ## What is not the nursery anymore
 
-`princemuichkine/ecolesara` is an old React app, last pushed in November 2024. `ecolesara.vercel.app` returns 404. It said the place was a primary school with about twenty children in a class. That description was wrong for this nursery, and it is no longer on the public page.
+`princemuichkine/ecolesara` is an old React app, last pushed in November 2024. the old preview host returns 404. It said the place was a primary school with about twenty children in a class. That description was wrong for this nursery, and it is no longer on the public page.

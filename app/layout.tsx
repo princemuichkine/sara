@@ -1,7 +1,6 @@
 import { FaviconRing } from "@/components/FaviconRing";
 import { LanguageProvider } from "@/components/Language";
 import { descriptionAr, descriptionFr, siteTitle, siteUrl } from "@/lib/seo";
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Geist, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
@@ -63,7 +62,6 @@ export default function RootLayout({
         />
         <FaviconRing />
         <LanguageProvider>{children}</LanguageProvider>
-        <Analytics />
       </body>
     </html>
   );
