@@ -16,6 +16,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The assistant is the home page. The documentation is at `/docs`. The chat API is `POST /api/chat`. The voice API is `POST /api/realtime`, which returns a ten-minute OpenAI client secret; the browser then talks to OpenAI over WebRTC. Set `OPENAI_API_KEY` in `.env.local` to turn both on; without it, SARA answers from the pack and voice says it is unavailable. The mother does not pay either way. Privacy is `/privacy`. Terms are `/terms`. Mauritanian services are in [docs/services.md](docs/services.md), and the unsent access requests are in [docs/outreach.md](docs/outreach.md).
 
+## iOS (TestFlight)
+
+The phone app lives in [mobile/](mobile/README.md). It is an Expo app, the same cloud-build path Nomad uses for TestFlight, and it calls `POST /api/chat` on sara.mr. It does not change the website deploy. The credentials and the one command to build and submit are in that README.
+
 ## Docs
 
 | File | What it decides |
