@@ -11,3 +11,5 @@ This mock-up stores nothing about a person.
 Before a pilot with real mothers, the nonprofit needs a separate decision: where questions are stored, for how long, who in the commune can see them, and how a woman asks for deletion. That decision is not made in this draft. Health questions do not go through Nomad's subprocessors.
 
 The video uses synthetic data only, with the mock-up strip visible, and no synthetic voice.
+
+A WhatsApp message to the project number is kept by WhatsApp and by Kapso, because that is the chat itself. Sara reads the recent messages from Kapso to answer the next one. She does not copy them into a database. When the OpenAI key is set, those words go to OpenAI under the same prompt as the website. The copy held in memory on a server instance expires within half an hour and is not written down.

@@ -148,6 +148,31 @@ declare module "@/lib/fetch-sources.mjs" {
   export function reviewedExcerpts(): Promise<Array<{ url: string; excerpt: string; reviewed: boolean }>>;
 }
 
+declare module "@/lib/reply.mjs" {
+  export function cleanMessages(
+    value: unknown,
+  ): Array<{ role: "user" | "assistant"; content: string }> | null;
+  export function answerTurn(
+    lang: SaraLang,
+    messages: Array<{ role: "user" | "assistant"; content: string }>,
+  ): Promise<{
+    text: string;
+    urgent: boolean;
+    source: string;
+    subsidized: boolean;
+    engine: string;
+  }>;
+}
+
+declare module "@/lib/whatsapp.mjs" {
+  export function handleKapsoWebhook(
+    request: Request,
+    options?: {
+      defer?: (work: () => void | Promise<void>) => void;
+    },
+  ): Promise<Response>;
+}
+
 declare module "@/lib/turn.mjs" {
   export function packTurn(
     message: string,
